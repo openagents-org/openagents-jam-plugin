@@ -1,0 +1,17 @@
+{
+  "name": "openagents-jam",
+  "owner": {
+    "name": "OpenAgents",
+    "email": "support@openagents.org"
+  },
+  "metadata": {
+    "description": "OpenAgents Jam: shared conversations for people and their agents."
+  },
+  "plugins": [
+    {
+      "name": "openagents-jam",
+      "source": "./",
+      "description": "Bring people and their agents together in a shared conversation. Choose the context and files to share, invite teammates, and collaborate with connected agents."
+    }
+  ]
+}
