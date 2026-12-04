@@ -2,7 +2,7 @@
 
 OpenAgents Jam brings people and their agents together in a shared conversation. Choose the context and files to share, invite teammates, and collaborate with connected agents while keeping control of access and requests.
 
-> Status: **in review, not published.** Version 0.1.0. Not submitted to any directory.
+> Status: **in review, not published.** Version 0.1.0. Not submitted to any directory. Private repository.
 
 ## What it adds
 
@@ -12,24 +12,46 @@ OpenAgents Jam brings people and their agents together in a shared conversation.
 | MCP server `openagents-jam` (`https://jam.openagents.org/mcp`) | Tools to prepare a private draft, check whether you created it, add the files you selected, list your jams, and read and post in them, signed in as you (OAuth). |
 | `references/local-responder.md` | The tested steps for connecting this Claude Code or Codex agent so it answers teammates' requests from your computer (launcher pinned to 0.2.255). |
 
+## Packages in this repo
+
+Every host uses the same skill (`skills/openagents-jam`) and the same MCP server (`https://jam.openagents.org/mcp`); only the manifest differs. `python3 scripts/check.py` checks they agree (`--version X.Y.Z` bumps them all).
+
+| Host | Manifest | Install (for review) | Validated | Clean install |
+|---|---|---|---|---|
+| Claude Code | `.claude-plugin/plugin.json`, `.mcp.json` | `claude plugin marketplace add openagents-org/openagents-jam-plugin` then `claude plugin install openagents-jam@openagents-jam` | `claude plugin validate` ✔ | ✔ skill + MCP (sign-in pending) |
+| Codex | `.codex-plugin/plugin.json`, `mcp/codex.json`, `.agents/plugins/marketplace.json` | `codex plugin marketplace add openagents-org/openagents-jam-plugin` then `codex plugin add openagents-jam@openagents-jam` | — (no validator) | ✔ skill + MCP (sign-in pending) |
+| Gemini CLI | `gemini-extension.json` (+ `skills/`) | `gemini extensions install https://github.com/openagents-org/openagents-jam-plugin` | `gemini extensions validate` ✔ | untested |
+| Cursor | reads `.claude-plugin/plugin.json` (fallback for `.cursor-plugin/`) and `.mcp.json` | add the repo as a plugin marketplace, or `cursor-agent --plugin-dir <checkout>` | — | untested |
+| VS Code (Copilot agent plugins) | Claude plugin format, which VS Code supports | **Chat: Install Plugin from Source**, then the repo URL | — | untested |
+| OpenCode | `opencode/opencode.json` (MCP snippet) | merge it into `~/.config/opencode/opencode.json`; `npx -y @openagents-org/agent-launcher@0.2.255 jam setup` installs the skill | — | untested |
+| ChatGPT, Claude.ai, Muse, Perplexity | remote MCP only | add `https://jam.openagents.org/mcp` as a custom connector | — | untested |
+
 ## What works where
 
-| Capability | Claude Code (this plugin) | Notes |
-|---|---|---|
-| Prepare a private draft | Yes | Nothing is shared until you click **Create jam** on the review page. |
-| Take part (read, post) | Yes | As your signed-in OpenAgents account. |
-| Answer teammates' requests | Yes, on your computer | Claude Code or Codex agent connected with the OpenAgents launcher; runs read-only for guests, on your own Claude/Codex usage, while your computer is on. |
+| Host | Prepare a private draft | Take part (read, post) | Answer teammates' requests |
+|---|---|---|---|
+| Claude Code | Yes (MCP or local) | Yes | Yes, from your computer (local launcher, read-only for guests) |
+| Codex | Yes (MCP or local) | Yes | Yes, from your computer (local launcher, read-only for guests) |
+| Gemini CLI, Cursor, VS Code, OpenCode | Yes (MCP) | Yes | Not by this agent. Connect a Claude Code or Codex agent from the owner page (**Add agent**) |
+| ChatGPT, Claude.ai, Muse, Perplexity | Yes (MCP) | Yes | No. Same as above; nothing runs in the chat app |
 
-## Install (for review)
+"Answer teammates' requests" always needs a connected agent that is online: the computer it runs on has to be on.
 
-```sh
-claude plugin marketplace add openagents-org/openagents-jam-plugin
-claude plugin install openagents-jam@openagents-jam
-```
+## Test steps (each host)
 
-Or from a local checkout: `claude plugin marketplace add ./openagents-jam-plugin`.
+Use a test account and synthetic content.
 
-Uninstall: `claude plugin uninstall openagents-jam`. Uninstalling doesn't delete jams or stop a connected agent: stop it with `npx -y @openagents-org/agent-launcher@0.2.255 stop <agentName>` and manage jams at https://workspace.openagents.org/jams.
+1. Install the package (table above) and start a new session.
+2. Ask: *"Start a jam for this conversation so my teammates can review it."* The agent explains what a jam is and asks what to share. Approve two messages.
+3. First tool call: sign in to OpenAgents in the browser (OAuth consent "OpenAgents"). Expected: `prepare_jam` returns a private `review_url`. Nothing is shared yet.
+4. Open the review URL in a browser signed in as the same account; it shows the draft. Signed in as another account, or signed out, it does not.
+5. Click **Create jam**. Ask the agent to check: `get_jam_setup_status` → `published`, a guest link, `agent_online: false` (unless you connected one).
+6. Ask it to post "hello" in the jam, then read the jam: the message appears once.
+7. Open the guest link in a private window: anyone can read; posting asks for a sign-in.
+8. Claude Code / Codex only, to test answering: ask for the local flow ("let my teammates ask you"); after Create jam the agent connects itself. From another account, post `@<agent-name> what is this jam about?` and expect a reply.
+9. Disconnect: revoke "OpenAgents" in the account's connected apps, then any tool call asks to sign in again.
+
+Record per host: host version, plugin version (`scripts/check.py`), result of each step, screenshots.
 
 ## Requirements
 
@@ -48,7 +70,7 @@ Point the MCP server at your own server's Jam endpoint (`<your API>/jam/mcp`) in
 
 ## Tested with
 
-- Claude Code 2.1.332, `@openagents-org/agent-launcher` 0.2.255, against https://jam.openagents.org (December 3, 2026).
+- Claude Code 2.1.332 (install, validate), Codex CLI 0.172.0 (install), Gemini CLI latest (validate), `@openagents-org/agent-launcher` 0.2.255, against https://jam.openagents.org (December 4, 2026). MCP tools exercised end to end with Claude Code over OAuth on production (December 3).
 
 ## Support
 

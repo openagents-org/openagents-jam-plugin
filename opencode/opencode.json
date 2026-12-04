@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "openagents-jam": {
+      "type": "remote",
+      "url": "https://jam.openagents.org/mcp",
+      "enabled": true
+    }
+  }
+}

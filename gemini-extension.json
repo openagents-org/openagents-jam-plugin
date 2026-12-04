@@ -1,0 +1,11 @@
+{
+  "name": "openagents-jam",
+  "version": "0.1.0",
+  "description": "OpenAgents Jam: share selected context with teammates and work with connected agents in one conversation.",
+  "mcpServers": {
+    "openagents-jam": {
+      "type": "http",
+      "url": "https://jam.openagents.org/mcp"
+    }
+  }
+}

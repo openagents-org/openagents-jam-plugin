@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "openagents-jam": {
+      "type": "http",
+      "url": "https://jam.openagents.org/mcp",
+      "oauth_resource": "https://jam.openagents.org/mcp"
+    }
+  }
+}
