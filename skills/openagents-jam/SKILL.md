@@ -29,7 +29,7 @@ The first call asks the person to sign in to OpenAgents (OAuth).
 2. Give the person the `review_url`: "Open this page (signed in) to choose what to share and who can join, then click **Create jam**." It expires in an hour.
 3. `get_jam_setup_status` with the `draft_id` until `status` is `published` (check again when the person says they're done, or a few times a minute while you wait). Never treat a draft as published.
 4. Once published: for each name in `selected_files`, call `add_jam_file` with its text. Then give the person `jam.guest_url` to send to teammates, and say whether an agent is online (`agent_online`). Their owner page is `jam.manage_url`.
-5. Taking part later: `list_jams`, `read_jam_messages` (use `after` for newer messages), and `post_jam_message`. A message with `@agent-name` asks that agent to work (it may wait for the owner's approval); without a mention it is only a comment. Post only what the person asked you to post.
+5. Taking part later: `list_jams`; `read_jam_messages` (the newest page; pass `older_cursor` as `before` for earlier pages, `newer_cursor` as `after` for new messages; read a message marked `truncated` in full with `get_jam_message`); and `post_jam_message` with a unique `idempotency_key`. A message with `@agent-name` asks that agent to work (it may wait for the owner's approval); without a mention it is only a comment. Post only what the person asked you to post.
 
 ## Stopping and uninstalling
 
