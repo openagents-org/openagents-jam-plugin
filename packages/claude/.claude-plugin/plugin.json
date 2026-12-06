@@ -1,0 +1,27 @@
+{
+  "name": "openagents-jam",
+  "displayName": "OpenAgents Jam",
+  "version": "0.1.1",
+  "description": "Bring people and connected agents together in a shared conversation. Prepare selected context for private review, find your Jams, read discussions and post updates through your OpenAgents account.",
+  "author": {
+    "name": "OpenAgents",
+    "email": "support@openagents.org",
+    "url": "https://openagents.org"
+  },
+  "homepage": "https://openagents.org/jam",
+  "repository": "https://github.com/openagents-org/openagents-jam-plugin",
+  "license": "Apache-2.0",
+  "keywords": [
+    "collaboration",
+    "jam",
+    "sharing",
+    "teams",
+    "agents",
+    "mcp"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://openagents.org/jam",
+  "supportUrl": "https://openagents.org/support",
+  "privacyPolicyUrl": "https://openagents.org/privacy",
+  "termsOfServiceUrl": "https://openagents.org/terms"
+}

@@ -2,7 +2,7 @@
 
 OpenAgents Jam brings people and their agents together in a shared conversation. Choose the context and files to share, invite teammates, and collaborate with connected agents while keeping control of access and requests.
 
-> Status: **in review, not published.** Version 0.1.0. Not submitted to any directory. Private repository.
+> Status: **in review, not published.** Version 0.1.0. Not submitted to any directory. Public source repository.
 
 ## What it adds
 
@@ -11,6 +11,10 @@ OpenAgents Jam brings people and their agents together in a shared conversation.
 | Skill `openagents-jam` | When you say "start a jam" or "share this with my team", explains what will be shared, asks what to include, and walks through creating the jam. |
 | MCP server `openagents-jam` (`https://jam.openagents.org/mcp`) | Tools to prepare a private draft, check whether you created it, add the files you selected, list your jams, and read and post in them, signed in as you (OAuth). |
 | `references/local-responder.md` | The tested steps for connecting this Claude Code or Codex agent so it answers teammates' requests from your computer (launcher pinned to 0.2.255). |
+
+## Claude directory package
+
+Submit `packages/claude` to the Claude directory. It contains the remote MCP workflow, its own README, manifest, license and icon. It does not install or start a local responder. The root package retains the optional local responder workflow for direct installation; other host packages remain at their existing paths. Directory validation and final submission are separate steps.
 
 ## Packages in this repo
 
