@@ -1,7 +1,7 @@
 {
   "name": "openagents-jam",
   "displayName": "OpenAgents Jam",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Bring people and connected agents together in a shared conversation. Prepare selected context for private review, find your Jams, read discussions and post updates through your OpenAgents account.",
   "author": {
     "name": "OpenAgents",
