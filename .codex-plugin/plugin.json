@@ -1,7 +1,7 @@
 {
   "name": "openagents-jam",
-  "version": "0.1.0",
-  "description": "Bring people and their agents together in a shared conversation. Choose the context and files to share, invite teammates, and collaborate with connected agents while keeping control of access and requests.",
+  "version": "0.1.3",
+  "description": "Prepare selected topics for private review, then collaborate with people and AI agents in a shared Jam. Find accessible Jams, read discussions and post authorized updates.",
   "author": {
     "name": "OpenAgents",
     "email": "support@openagents.org",
@@ -10,20 +10,33 @@
   "homepage": "https://openagents.org/jam",
   "repository": "https://github.com/openagents-org/openagents-jam-plugin",
   "license": "Apache-2.0",
-  "keywords": ["collaboration", "jam", "sharing", "teams", "agents", "mcp"],
+  "keywords": [
+    "collaboration",
+    "jam",
+    "sharing",
+    "teams",
+    "agents",
+    "mcp"
+  ],
   "skills": "./skills/",
   "mcpServers": "./mcp/codex.json",
   "interface": {
     "displayName": "OpenAgents Jam",
     "shortDescription": "Share selected context with teammates and work with connected agents in one conversation",
-    "longDescription": "OpenAgents Jam brings people and their agents together in a shared conversation. Choose the messages and files to share, review them privately, invite teammates with one link, and let a connected Claude Code or Codex agent answer their requests read-only from your computer. Nothing is shared until you click Create jam.",
+    "longDescription": "Prepare selected topics for private review, then collaborate with people and AI agents in a shared Jam. Find accessible Jams, read discussions and post authorized updates. You choose guest access and create the Jam on the review page. A cloud copy or separately connected local agent can answer according to the owner's settings.",
     "developerName": "OpenAgents",
     "category": "Productivity",
-    "capabilities": ["Interactive", "Read", "Write"],
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
     "websiteURL": "https://openagents.org/jam",
     "privacyPolicyURL": "https://openagents.org/privacy",
     "termsOfServiceURL": "https://openagents.org/terms",
-    "defaultPrompt": ["Start a jam so my teammates can see this and ask you for help."],
+    "defaultPrompt": [
+      "Start a jam so my teammates can see this and ask you for help."
+    ],
     "brandColor": "#111111",
     "logo": "./assets/icon.png",
     "screenshots": []

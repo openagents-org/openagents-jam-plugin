@@ -1,8 +1,8 @@
 {
   "name": "openagents-jam",
   "displayName": "OpenAgents Jam",
-  "version": "0.1.2",
-  "description": "Bring people and connected agents together in a shared conversation. Prepare selected context for private review, find your Jams, read discussions and post updates through your OpenAgents account.",
+  "version": "0.1.3",
+  "description": "Prepare selected topics for private review, then collaborate with people and AI agents in a shared Jam. Find accessible Jams, read discussions and post authorized updates.",
   "author": {
     "name": "OpenAgents",
     "email": "support@openagents.org",
