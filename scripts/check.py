@@ -16,7 +16,8 @@ import json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MCP_URL = "https://jam.openagents.org/mcp"
 LAUNCHER = "@openagents-org/agent-launcher@"
-VERSIONED = [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "gemini-extension.json"]
+VERSIONED = [".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "gemini-extension.json",
+             "packages/claude/.claude-plugin/plugin.json", "packages/openai/.codex-plugin/plugin.json"]
 
 
 def load(rel):
@@ -40,6 +41,9 @@ def main():
         "gemini-extension.json": load("gemini-extension.json")["mcpServers"]["openagents-jam"]["url"],
         "opencode/opencode.json": load("opencode/opencode.json")["mcp"]["openagents-jam"]["url"],
     }
+    for directory in ("packages/claude", "packages/openai"):
+        path = f"{directory}/.mcp.json"
+        urls[path] = load(path)["mcpServers"]["openagents-jam"]["url"]
     for rel, url in urls.items():
         if url != MCP_URL:
             problems.append(f"{rel}: MCP url {url} != {MCP_URL}")

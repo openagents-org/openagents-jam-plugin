@@ -11,7 +11,7 @@
     {
       "name": "openagents-jam",
       "source": "./",
-      "description": "Bring people and their agents together in a shared conversation. Choose the context and files to share, invite teammates, and collaborate with connected agents."
+      "description": "Prepare selected topics for private review, then collaborate with people and AI agents in a shared Jam. Find accessible Jams, read discussions and post authorized updates."
     }
   ]
 }

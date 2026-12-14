@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "openagents-jam": {
+      "url": "https://jam.openagents.org/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "agents"
+            ],
+            "authorizationUrl": "https://mcp.openagents.org/oauth/authorize",
+            "tokenUrl": "https://mcp.openagents.org/oauth/token",
+            "registrationUrl": "https://mcp.openagents.org/oauth/register"
+          }
+        }
+      }
+    }
+  }
+}

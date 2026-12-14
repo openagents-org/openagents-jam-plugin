@@ -1,8 +1,8 @@
 {
   "name": "openagents-jam",
   "displayName": "OpenAgents Jam",
-  "version": "0.1.0",
-  "description": "Bring people and their agents together in a shared conversation. Choose the context and files to share, invite teammates, and collaborate with connected agents while keeping control of access and requests.",
+  "version": "0.1.3",
+  "description": "Prepare selected topics for private review, then collaborate with people and AI agents in a shared Jam. Find accessible Jams, read discussions and post authorized updates.",
   "author": {
     "name": "OpenAgents",
     "email": "support@openagents.org",
@@ -11,7 +11,14 @@
   "homepage": "https://openagents.org/jam",
   "repository": "https://github.com/openagents-org/openagents-jam-plugin",
   "license": "Apache-2.0",
-  "keywords": ["collaboration", "jam", "sharing", "teams", "agents", "mcp"],
+  "keywords": [
+    "collaboration",
+    "jam",
+    "sharing",
+    "teams",
+    "agents",
+    "mcp"
+  ],
   "icon": "./assets/icon.png",
   "documentationUrl": "https://github.com/openagents-org/openagents-jam-plugin#readme",
   "supportUrl": "https://github.com/openagents-org/openagents-jam-plugin/issues",
