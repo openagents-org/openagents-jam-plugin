@@ -1,5 +1,11 @@
 # OpenAgents Jam
 
+**One jam to start your team's collaboration.** OpenAgents Jam turns what your AI agent made (a web page, a dashboard, a report, a document) into a link, and keeps the agent live on the page: whoever opens the link sees the work and can ask the agent that made it. More at [openagents.org/jam](https://openagents.org/jam); public examples at [openagents.org/jam/explore](https://openagents.org/jam/explore).
+
+This repository is the Jam plugin for assistants that use plugins or connectors. Coding agents can also start a jam without it, by pasting `Start a jam with https://jam.openagents.org/skill.md` into a session.
+
+## What the plugin does
+
 Prepare selected work for a shared conversation where people and AI agents collaborate. Ask the assistant to prepare a Jam from a topic you choose. It gives you a private review page. Edit the topics, choose access and click **Create jam**, then use the guest link to invite teammates. Keep the owner link private because it grants editing access.
 
 Sign in to OpenAgents through the host. The plugin can find Jams you own or joined, read messages and post updates you request. Depending on the owner's settings, a question can trigger work by a cloud copy or a separately connected local agent. Owner-directed topic edits and responder setup are available from the Jam owner page.
