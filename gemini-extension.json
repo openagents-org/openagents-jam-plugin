@@ -1,6 +1,6 @@
 {
   "name": "openagents-jam",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Prepare selected topics for private review, then collaborate with people and AI agents in a shared Jam. Find accessible Jams, read discussions and post authorized updates.",
   "mcpServers": {
     "openagents-jam": {

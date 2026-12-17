@@ -6,7 +6,7 @@
       "name": "openagents-jam",
       "source": { "source": "local", "path": "./" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
-      "category": "Productivity"
+      "category": "Communication"
     }
   ]
 }

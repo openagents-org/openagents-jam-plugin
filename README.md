@@ -12,7 +12,7 @@ OpenAgents receives the approved topic summaries, candidate file names, requeste
 
 ## Host packages
 
-The Claude directory uses packages/claude. The OpenAI upload uses the contents of packages/openai at the ZIP root. Direct installations use the root package. Install results below describe earlier versions. Version 0.1.3 still needs authenticated host acceptance testing.
+The Claude directory uses packages/claude. The OpenAI upload uses the contents of packages/openai at the ZIP root. Direct installations use the root package. Install results below describe earlier versions. Version 0.1.4 still needs authenticated host acceptance testing.
 
 | Host | Manifest | Install (for review) | Validated | Clean install |
 |---|---|---|---|---|
